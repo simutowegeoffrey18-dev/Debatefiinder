@@ -1,0 +1,580 @@
+<!-- Save as: index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Debate Hub — Home (Geoffrey Simutowe)</title>
+<style>
+  :root{--orange:#ff7a00;--bg:#fbfbfb;--muted:#666}
+  body{font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; color:#111; background:var(--bg)}
+  header{background:#0b1220;color:#fff;padding:18px;text-align:center}
+  header h1{margin:0;color:var(--orange);font-size:20px}
+  header p{margin:8px 0 0;color:#dfe7f0}
+  nav{display:flex;gap:8px;justify-content:center;padding:12px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
+  nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:#111;background:#f4f6f8;border:1px solid #eee}
+  .container{max-width:920px;margin:18px auto;padding:12px}
+  .card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(10,15,30,0.04);margin-bottom:14px}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  input[type="search"]{flex:1;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+  .btn{padding:10px 14px;border-radius:10px;border:0;background:var(--orange);color:#fff;cursor:pointer}
+  .categories{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid #eee;cursor:pointer}
+  .chip:hover{background:var(--orange);color:#fff}
+  .hint{color:var(--muted);font-size:13px;margin-top:8px}
+  footer{text-align:center;padding:12px;color:var(--muted);font-size:13px}
+  /* autocomplete */
+  .autocomplete { position: relative; }
+  .autocomplete-list { position: absolute; left:0; right:0; top:48px; background:#fff;border:1px solid #ddd;border-radius:8px;z-index:50; max-height:260px; overflow:auto; }
+  .autocomplete-item{padding:10px 12px;border-bottom:1px solid #f2f2f2;cursor:pointer}
+  .autocomplete-item:last-child{border-bottom:0}
+  .autocomplete-item:hover{background:#f6f6f6}
+  @media (max-width:520px){ nav{flex-wrap:wrap} .search-row{flex-direction:column} input[type="search"]{width:100%} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Raising Voices, Empowering Young Debaters</h1>
+  <p>Created by <strong style="color:var(--orange)">Geoffrey Simutowe</strong> — North Secondary School, Zambia</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="results.html">Results</a>
+  <a href="geoffrey_debate_point.html">Geoffrey Debate Point</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h3 style="margin:0 0 8px 0">Search schools or motions</h3>
+    <div class="hint">Start typing a school name or a motion. Click a suggestion to open results.</div>
+
+    <div class="search-row" style="margin-top:12px">
+      <div class="autocomplete" style="flex:1">
+        <input id="mainSearch" type="search" placeholder="Type school (e.g. Family Legacy) or motion (e.g. Has technology)" autocomplete="off">
+        <div id="suggestions" class="autocomplete-list" style="display:none"></div>
+      </div>
+      <button id="searchBtn" class="btn">Search</button>
+    </div>
+
+    <div class="categories" style="margin-top:14px">
+      <a class="chip" href="results.html?category=Education">Education</a>
+      <a class="chip" href="results.html?category=Technology">Technology</a>
+      <a class="chip" href="results.html?category=Talent">Talent</a>
+      <a class="chip" href="results.html?category=Society">Society</a>
+      <a class="chip" href="results.html?category=Health">Health</a>
+      <a class="chip" href="results.html?category=Environment">Environment</a>
+    </div>
+
+    <p class="hint" style="margin-top:12px">Tip: you can also click the “Geoffrey Debate Point” page to get ready-made proposing/opposing ideas and opening statements for motions.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px 0">Quick sample — Featured school</h3>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1">
+        <strong>Family Legacy</strong><br>
+        <span class="hint">Recent: Winner - Family Legacy (2024)</span><br>
+        <span class="hint">Head Teacher: Mr. Banda • Phone: +260 97X XXX XXX</span>
+      </div>
+      <div><a class="btn" href="results.html?q=Family%20Legacy&kind=school">View debates</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px 0">Contact & quick message</h3>
+    <p class="hint">Want to arrange a debate with a school? Use the Contact page to submit school details. To message a school's headteacher directly, use the phone number shown in their profile.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <a class="chip" href="contact.html">Add / Update School Contact</a>
+      <a class="chip" href="geoffrey_debate_point.html">Open Debate Points</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 Debate Hub — <strong style="color:var(--orange)">Geoffrey Simutowe</strong> • North Secondary School, Zambia
+</footer>
+
+<script>
+/* ---------- Sample data (expand later) ---------- */
+const SCHOOLS = [
+  "Family Legacy","North Secondary School","Libala Secondary","Twin Palm Academy","Kafue Boys",
+  "Eastview High","Hillcrest Technical Secondary School","St. Mary's Secondary School","Njase Girls' Secondary School",
+  "Ibenga Girls' Secondary School","Lusaka International Community School","Baobab College","David Kaunda Technical",
+  "Kitwe Boys Secondary School","Solwezi Technical Secondary School","American International School of Lusaka",
+  "International School of Lusaka","Munali Secondary School","Matero Boys","Choma Secondary School","Highland Secondary",
+  "Justin Secondary School","Olympia Secondary School","Hiland Secondary School","Grandview Academy"
+];
+
+const MOTIONS = [
+  "School uniforms should be mandatory",
+  "The voting age should be lowered to 16",
+  "Social media should be regulated",
+  "Life skills should be taught in schools",
+  "Students should use ChatGPT for homework",
+  "Has technology brought more harm than good?",
+  "Should debate be a graded subject in school?",
+  "Climate change education should be mandatory",
+  "Boarding schools are better than day schools",
+  "Arts funding in schools should be increased"
+];
+
+/* ---------- Autocomplete logic ---------- */
+const searchInput = document.getElementById('mainSearch');
+const suggestions = document.getElementById('suggestions');
+const searchBtn = document.getElementById('searchBtn');
+
+function buildSuggestions(q){
+  const v = (q||'').trim().toLowerCase();
+  suggestions.innerHTML = '';
+  if (!v){ suggestions.style.display='none'; return; }
+  const schoolMatches = SCHOOLS.filter(s => s.toLowerCase().includes(v));
+  const motionMatches = MOTIONS.filter(m => m.toLowerCase().includes(v));
+  const list = [...schoolMatches, ...motionMatches].slice(0,30);
+  if (!list.length){ suggestions.innerHTML = '<div class="autocomplete-item">No suggestions</div>'; suggestions.style.display='block'; return; }
+  list.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'autocomplete-item';
+    el.textContent = item;
+    el.addEventListener('click', ()=> { goToResults(item); });
+    suggestions.appendChild(el);
+  });
+  suggestions.style.display = 'block';
+}
+
+function goToResults(value){
+  // Detect if exact school or exact motion (simple)
+  const isSchool = SCHOOLS.some(s => s.toLowerCase() === value.toLowerCase());
+  const isMotion = MOTIONS.some(m => m.toLowerCase() === value.toLowerCase());
+  const kind = isSchool ? 'school' : (isMotion ? 'motion' : 'any');
+  const url = `results.html?q=${encodeURIComponent(value)}&kind=${encodeURIComponent(kind)}`;
+  window.location.href = url;
+}
+
+searchInput.addEventListener('input', (e) => buildSuggestions(e.target.value));
+searchInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); goToResults(searchInput.value); }});
+searchBtn.addEventListener('click', ()=> goToResults(searchInput.value));
+</script>
+</body>
+</html><!-- Save as: results.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Debate Hub — Results</title>
+<style>
+  :root{--orange:#ff7a00;--muted:#666}
+  body{font-family:system-ui,Arial;margin:0;background:#fbfbfb;color:#111}
+  header{background:#0b1220;color:#fff;padding:16px;text-align:center}
+  header h1{margin:0;color:var(--orange)}
+  nav{display:flex;gap:8px;justify-content:center;padding:10px;background:#fff}
+  nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:#111;background:#f4f6f8;border:1px solid #eee}
+  .container{max-width:920px;margin:18px auto;padding:12px}
+  .card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(10,15,30,0.04);margin-bottom:14px}
+  .meta{color:var(--muted);font-size:13px;margin-top:6px}
+  .no-results{color:var(--muted);padding:18px;background:#fff;border-radius:10px;text-align:center}
+  iframe{width:100%;height:240px;border:0;border-radius:8px;margin-top:8px}
+  .btn{padding:8px 12px;border-radius:8px;border:0;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-light{background:#eee;color:#111}
+  .search-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  footer{padding:12px;text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Debate Results</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="results.html">Results</a>
+  <a href="geoffrey_debate_point.html">Geoffrey Debate Point</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <div id="content"></div>
+  <!-- live results area (populated by JS) -->
+  <div id="liveResults"></div>
+</div>
+
+<footer>© 2025 Debate Hub — <strong style="color:var(--orange)">Geoffrey Simutowe</strong></footer>
+
+<script>
+/* -------- Sample data (keep in sync with index.html) -------- */
+const DEBATES = {
+  "Family Legacy":[
+    { motion:"Addressing Drug Challenges in Health and Humanitarian Crisis", winner:"Family Legacy", videoType:"facebook", videoUrl:"https://www.facebook.com/100064866843098/videos/5567684749945028/", contact:"+260 97X XXX XXX", year:2024 },
+    { motion:"Life skills like cooking or personal finance should be taught", winner:"Family Legacy", videoType:"youtube", videoUrl:"https://www.youtube.com/embed/dQw4w9WgXcQ", contact:"+260 97X XXX XXX", year:2023 }
+  ],
+  "Libala Secondary":[
+    { motion:"Is the new curriculum relevant to the Zambian workforce?", winner:"Libala Secondary", videoType:"youtube", videoUrl:"https://www.youtube.com/embed/dQw4w9WgXcQ", contact:"+260 96X XXX XXX", year:2024 }
+  ],
+  "North Secondary School":[
+    { motion:"Debate should be a graded subject in school", winner:"North Secondary School", videoType:"youtube", videoUrl:"https://www.youtube.com/embed/dQw4w9WgXcQ", contact:"+260 95X XXX XXX", year:2022 }
+  ],
+  "Munali Secondary School":[]
+};
+
+/* ---------- utilities ---------- */
+function getParams(){
+  const p={}; const qs = location.search.replace(/^\?/,''); if(!qs) return p;
+  qs.split('&').forEach(pair=>{ if(!pair) return; const [k,v] = pair.split('='); p[decodeURIComponent(k)] = decodeURIComponent(v||''); });
+  return p;
+}
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function renderVideoBlock(d){
+  if(!d.videoUrl) return '';
+  if(d.videoType === 'youtube' && d.videoUrl.includes('youtube.com')) return `<iframe src="${escapeHtml(d.videoUrl)}" allowfullscreen></iframe>`;
+  // facebook/other: open link (embedding Facebook may fail); show clickable link
+  return `<div style="margin-top:8px"><strong>Watch:</strong> <a href="${escapeHtml(d.videoUrl)}" target="_blank" rel="noopener">Open on ${d.videoType}</a></div>`;
+}
+
+/* ---------- main ---------- */
+(async function main(){
+  const params = getParams();
+  const q = (params.q||'').trim();
+  const kind = (params.kind||'').toLowerCase();
+  const category = params.category || '';
+
+  // Category view
+  if(category){
+    // we show motions from the hardcoded list via a quick client filter
+    const MOTIONS = ["School uniforms should be mandatory","The voting age should be lowered to 16","Social media should be regulated","Life skills should be taught in schools","Students should use ChatGPT for homework","Has technology brought more harm than good?","Debate should be a graded subject in school","Climate change education should be mandatory"];
+    const list = MOTIONS.filter(m => m.toLowerCase().includes(category.toLowerCase()));
+    if(!list.length){ document.getElementById('content').innerHTML = `<div class="no-results">No motions found in category "${escapeHtml(category)}".</div>`; return; }
+    document.getElementById('content').innerHTML = `<h2>Category: ${escapeHtml(category)}</h2>` + list.map(m => `<div class="card"><strong>Motion:</strong> ${escapeHtml(m)}<div class="meta"><a href="geoffrey_debate_point.html?q=${encodeURIComponent(m)}">Open debate points</a></div></div>`).join('');
+    return;
+  }
+
+  // School exact
+  if(kind === 'school' && q){
+    const school = q;
+    const records = DEBATES[school] || [];
+    const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(school + ' debate video Zambia')}`;
+    const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(school + ' debate')}`;
+    const facebookSearchUrl = `https://www.facebook.com/search/top?q=${encodeURIComponent(school + ' debate')}`;
+
+    let html = `<h2>Results for ${escapeHtml(school)}</h2>`;
+    html += `<div class="card"><div class="search-buttons">
+      <a class="btn" href="${googleUrl}" target="_blank" rel="noopener">Search Google</a>
+      <a class="btn" href="${youtubeSearchUrl}" target="_blank" rel="noopener">Search YouTube</a>
+      <a class="btn btn-light" href="${facebookSearchUrl}" target="_blank" rel="noopener" style="background:#3b5998;color:#fff">Search Facebook</a>
+    </div></div>`;
+
+    if(!records.length){
+      html += `<div class="no-results" style="margin-top:12px">${escapeHtml(school)} has no debates in our records yet.<br/><br/>Use the search buttons above to find videos & posts, or add this school's contact on the Contact page.</div>`;
+      document.getElementById('content').innerHTML = html;
+      // still attempt live search below
+    } else {
+      html += records.map(r => `<div class="card"><h3>${escapeHtml(school)} — ${escapeHtml(r.motion)}</h3><div class="meta">Winner: ${escapeHtml(r.winner)} • Year: ${escapeHtml(r.year)} • Contact: ${escapeHtml(r.contact)}</div>${renderVideoBlock(r)}</div>`).join('');
+      document.getElementById('content').innerHTML = html;
+    }
+
+    // Attempt live (server) search to pull real Google/YouTube results (if your Netlify function is set up).
+    try {
+      await fetchLiveResults(school + ' debate Zambia'); // will fill #liveResults
+    } catch(e){
+      // silently ignore if function not available
+      //console.log('live fetch failed', e);
+    }
+    return;
+  }
+
+  // Motion exact
+  if(kind === 'motion' && q){
+    // search local debates for the motion substring
+    const motionQuery = q.toLowerCase();
+    const matches = [];
+    Object.keys(DEBATES).forEach(school => DEBATES[school].forEach(d => { if(d.motion.toLowerCase().includes(motionQuery)) matches.push({school, debate:d}); }));
+    if(!matches.length){
+      document.getElementById('content').innerHTML = `<div class="no-results">No local debates found for "${escapeHtml(q)}". Use the live search buttons below.</div>`;
+      try { await fetchLiveResults(q + ' debate Zambia'); }catch(e){}
+      return;
+    }
+    const out = `<h2>Debates matching: ${escapeHtml(q)}</h2>` + matches.map(m => `<div class="card"><h3>${escapeHtml(m.school)}</h3><div class="meta">${escapeHtml(m.debate.motion)} • Winner: ${escapeHtml(m.debate.winner)}</div>${renderVideoBlock(m.debate)}</div>`).join('');
+    document.getElementById('content').innerHTML = out;
+    return;
+  }
+
+  // Free-text search
+  if(q){
+    const ql = q.toLowerCase();
+    const schoolMatches = Object.keys(DEBATES).filter(s => s.toLowerCase().includes(ql));
+    const motionMatches = []; Object.keys(DEBATES).forEach(s => DEBATES[s].forEach(d => { if(d.motion.toLowerCase().includes(ql)) motionMatches.push({school:s, debate:d}); }));
+    if(!schoolMatches.length && !motionMatches.length){
+      document.getElementById('content').innerHTML = `<div class="no-results">No local schools or debates found for "${escapeHtml(q)}".</div>`;
+      try{ await fetchLiveResults(q + ' debate Zambia'); }catch(e){}
+      return;
+    }
+    let out = '';
+    if(schoolMatches.length) { out += `<h2>Schools matching "${escapeHtml(q)}"</h2>` + schoolMatches.map(s=>`<div class="card"><h3>${escapeHtml(s)}</h3><div class="meta"><a href="results.html?q=${encodeURIComponent(s)}&kind=school">View debates for ${escapeHtml(s)}</a></div></div>`).join(''); }
+    if(motionMatches.length) { out += `<h2>Debates matching "${escapeHtml(q)}"</h2>` + motionMatches.map(m=>`<div class="card"><h3>${escapeHtml(m.school)}</h3><div class="meta">${escapeHtml(m.debate.motion)} • Winner: ${escapeHtml(m.debate.winner)}</div>${renderVideoBlock(m.debate)}</div>`).join(''); }
+    document.getElementById('content').innerHTML = out;
+    try{ await fetchLiveResults(q + ' debate Zambia'); }catch(e){}
+    return;
+  }
+
+  // default: show recent sample debates
+  const recent = []; Object.keys(DEBATES).forEach(s => DEBATES[s].forEach(d => recent.push({school:s, debate:d})));
+  if(!recent.length){ document.getElementById('content').innerHTML = `<div class="no-results">No debates available yet.</div>`; return; }
+  document.getElementById('content').innerHTML = `<h2>Recent debates</h2>` + recent.map(r => `<div class="card"><h3>${escapeHtml(r.school)}</h3><div class="meta">${escapeHtml(r.debate.motion)} • Winner: ${escapeHtml(r.debate.winner)}</div>${renderVideoBlock(r.debate)}</div>`).join('');
+
+})();
+
+/* ----------- LIVE SERVER SEARCH (Netlify function) -----------
+  - If you deploy Netlify function "/.netlify/functions/search" (see my earlier instructions),
+    this function will call Google Custom Search + YouTube and return real results.
+  - Below: calls that endpoint and renders results inside #liveResults.
+  - If you haven't set up Netlify function yet, these calls will fail silently.
+----------------------------------------------------------------*/
+async function fetchLiveResults(query){
+  const container = document.getElementById('liveResults');
+  container.innerHTML = '<div class="card"><em>Loading live results...</em></div>';
+  try {
+    const resp = await fetch(`/.netlify/functions/search?q=${encodeURIComponent(query)}`);
+    if(!resp.ok) throw new Error('server failed');
+    const json = await resp.json();
+    container.innerHTML = '<div class="card"><h3>Live Results (YouTube & Web)</h3></div>';
+    // YouTube videos
+    if(json.youtube && Array.isArray(json.youtube.items) && json.youtube.items.length){
+      container.innerHTML += '<div class="card"><h4>YouTube videos</h4></div>';
+      json.youtube.items.forEach(it=>{
+        const id = it.id?.videoId;
+        const title = it.snippet?.title || '';
+        container.innerHTML += `<div class="card"><strong>${escapeHtml(title)}</strong><div style="margin-top:8px"><iframe src="https://www.youtube.com/embed/${escapeHtml(id)}" allowfullscreen></iframe></div></div>`;
+      });
+    }
+    // Google Custom Search results
+    if(json.cse && Array.isArray(json.cse.items) && json.cse.items.length){
+      container.innerHTML += '<div class="card"><h4>Web / Facebook results</h4></div>';
+      json.cse.items.forEach(it=>{
+        const title = it.title||'';
+        const link = it.link||'#';
+        const snippet = it.snippet||'';
+        container.innerHTML += `<div class="card"><a href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(title)}</a><div class="meta">${escapeHtml(snippet)}</div></div>`;
+      });
+    } else {
+      container.innerHTML += '<div class="card">No live web results found.</div>';
+    }
+  } catch(e){
+    container.innerHTML = '';
+    // function might not exist yet — that's fine for now
+    //console.log('live fetch error', e);
+    return;
+  }
+}
+</script>
+</body>
+</html><!-- Save as: contact.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Debate Hub — Contact / Add School</title>
+<style>
+  body{font-family:system-ui,Arial;margin:0;background:#fafafa;color:#111}
+  header{background:#0b1220;color:#fff;padding:14px;text-align:center}
+  header h1{margin:0;color:#ff7a00}
+  .container{max-width:720px;margin:18px auto;padding:12px}
+  form{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(10,15,30,0.04)}
+  label{display:block;margin:10px 0 6px;font-weight:600}
+  input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}
+  button{margin-top:12px;padding:10px 14px;border-radius:8px;border:0;background:#ff7a00;color:#fff;cursor:pointer}
+  .hint{color:#666;font-size:13px;margin-top:8px}
+  footer{padding:12px;text-align:center;color:#666;font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Contact / Add School</h1>
+</header>
+
+<div class="container">
+  <p class="hint">Add or update a school's contact information. When submitted (on Netlify), these submissions can be viewed in your Netlify dashboard (or you can connect to a Google Sheet / backend later).</p>
+
+  <!-- Netlify-friendly form (if deployed on Netlify it will capture submissions automatically) -->
+  <form name="school-contact" method="POST" data-netlify="true">
+    <input type="hidden" name="form-name" value="school-contact" />
+    <label>School name</label>
+    <input type="text" name="school" placeholder="e.g. Family Legacy" required />
+
+    <label>Head teacher name</label>
+    <input type="text" name="head" placeholder="e.g. Mr. Banda" required />
+
+    <label>Phone number (WhatsApp)</label>
+    <input type="text" name="phone" placeholder="+260 97X XXX XXX" required />
+
+    <label>City / Location</label>
+    <input type="text" name="location" placeholder="Lusaka, Kitwe...">
+
+    <label>Category (main debate topics)</label>
+    <select name="category">
+      <option>Education</option>
+      <option>Technology</option>
+      <option>Talent</option>
+      <option>Society</option>
+      <option>Health</option>
+    </select>
+
+    <label>Notes / Availability (optional)</label>
+    <textarea name="notes" rows="4" placeholder="e.g. Available Fridays for debates..."></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p class="hint">How direct messaging works (short): this form adds contact info. If you want real-time messaging (Highland → North direct), we need to add a backend (Firebase or Netlify Functions + DB). I can set that up next if you want.</p>
+</div>
+
+<footer>© 2025 Debate Hub — <strong style="color:#ff7a00">Geoffrey Simutowe</strong></footer>
+</body>
+</html><!-- Save as: geoffrey_debate_point.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Geoffrey Debate Point</title>
+<style>
+  body{font-family:system-ui,Arial;margin:0;background:#fbfbfb;color:#111}
+  header{background:#0b1220;color:#fff;padding:16px;text-align:center}
+  header h1{margin:0;color:#ff7a00}
+  nav{display:flex;gap:8px;justify-content:center;padding:10px;background:#fff}
+  nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:#111;background:#f4f6f8;border:1px solid #eee}
+  .container{max-width:900px;margin:18px auto;padding:12px}
+  .card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(10,15,30,0.04);margin-bottom:14px}
+  .btn{padding:8px 12px;border-radius:8px;border:0;background:#ff7a00;color:#fff;cursor:pointer}
+  .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f4f6f8;margin:6px 6px 0 0}
+  .section-title{font-size:18px;margin-bottom:8px}
+  footer{padding:12px;text-align:center;color:#666;font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Geoffrey Debate Point</h1>
+  <p style="color:#dfe7f0;margin:6px 0 0 0">Search a motion to get proposing/opposing points & opening lines (preambles).</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="results.html">Results</a>
+  <a href="geoffrey_debate_point.html">Geoffrey Debate Point</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <div class="section-title">Search motion</div>
+    <input id="motionSearch" type="search" placeholder="Type motion (e.g. Has technology brought more harm than good?)" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ddd">
+    <div style="margin-top:8px">
+      <button id="motionBtn" class="btn">Get Debate Points</button>
+    </div>
+  </div>
+
+  <div id="pointsArea"></div>
+</div>
+
+<footer>© 2025 Debate Hub — <strong style="color:#ff7a00">Geoffrey Simutowe</strong></footer>
+
+<script>
+/* ---------- Sample collection of motions, points & preambles ----------
+   You can add a lot more entries here later or connect to a backend/AI to generate them.
+---------------------------------------------------------------------*/
+const MOTION_LIBRARY = [
+  {
+    title: "Has technology brought more harm than good?",
+    category: "Technology",
+    proposing: [
+      "Technology improves access to information, enabling better learning.",
+      "Educational tools and labs allow students to practice and develop skills.",
+      "Online platforms connect learners and allow collaboration across distances."
+    ],
+    opposing: [
+      "Technology can create distraction and reduce face-to-face social skills.",
+      "Exposure to misinformation and online dangers harms young people.",
+      "Dependence on tech reduces ability to think independently without gadgets."
+    ],
+    preambles: [
+      "Honourable chair, ladies and gentlemen — while some fear the screen, I argue it lights the path to knowledge.",
+      "Respected adjudicators, opponents, and audience — before dismissing progress, let’s remember the first student who learned to read because a device showed them how."
+    ],
+    exampleOpenings: [
+      "Opening (proposition): Madam chair, picture a classroom where every child has a library in their pocket — that's technology.",
+      "Opening (opposition): Madam chair, we must be careful; with great power comes great distraction."
+    ]
+  },
+  {
+    title: "Life skills like cooking or personal finance should be taught",
+    category: "Education",
+    proposing: [
+      "Life skills prepare students for real adulthood: budgeting, cooking, time management.",
+      "Teaching practical skills reduces future dependency and improves employment readiness."
+    ],
+    opposing: [
+      "There is limited time in the school curriculum — core academic subjects risk being squeezed.",
+      "Resources and qualified teachers for life skills can be scarce, especially in rural areas."
+    ],
+    preambles: [
+      "Honourable chair, many of us left school knowing algebra but not how to boil rice — isn't that a problem?",
+      "Madam chair, imagine graduates who can budget as well as they can pass exams."
+    ],
+    exampleOpenings: [
+      "Opening (proposition): Madam chair, this motion is about survival as much as it is about success.",
+      "Opening (opposition): Madam chair, let's not confuse practicality with overcrowding the timetable."
+    ]
+  }
+];
+
+/* ---------- small helper to find best matching motion (simple search) ---------- */
+function findMotion(query){
+  const q = (query||'').toLowerCase().trim();
+  if(!q) return null;
+  // exact match
+  let m = MOTION_LIBRARY.find(m => m.title.toLowerCase() === q);
+  if(m) return m;
+  // partial match
+  m = MOTION_LIBRARY.find(m => m.title.toLowerCase().includes(q));
+  if(m) return m;
+  // fallback: try keywords
+  for(const mm of MOTION_LIBRARY){
+    const keywords = mm.title.toLowerCase().split(' ');
+    for(const k of keywords){ if(q.includes(k) && q.length>2) return mm; }
+  }
+  return null;
+}
+
+/* ---------- render function ---------- */
+document.getElementById('motionBtn').addEventListener('click', ()=> {
+  const q = document.getElementById('motionSearch').value.trim();
+  renderMotion(q);
+});
+document.getElementById('motionSearch').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); renderMotion(document.getElementById('motionSearch').value); }});
+
+function renderMotion(q){
+  const area = document.getElementById('pointsArea');
+  area.innerHTML = '';
+  if(!q){ area.innerHTML = `<div class="card">Type a motion above and press "Get Debate Points".</div>`; return; }
+  const m = findMotion(q);
+  if(!m){
+    area.innerHTML = `<div class="card"><h3>No saved points for: ${escapeHtml(q)}</h3><div class="meta">You can add this motion to the library or ask Geoffrey Debate Point to generate points (AI upgrade later).</div></div>`;
+    return;
+  }
+  let html = `<div class="card"><h3>${escapeHtml(m.title)}</h3><div class="meta">Category: ${escapeHtml(m.category)}</div>`;
+  html += `<h4 style="margin-top:12px">Proposing points</h4><ul>${m.proposing.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
+  html += `<h4 style="margin-top:12px">Opposing points</h4><ul>${m.opposing.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
+  html += `<h4 style="margin-top:12px">Preambles / Opening lines</h4><ul>${m.preambles.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
+  html += `<h4 style="margin-top:12px">Example openings</h4><ul>${m.exampleOpenings.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
+  html += `</div>`;
+  area.innerHTML = html;
+}
+
+/* small escape */
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+</script>
+</body>
+</html>
